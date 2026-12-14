@@ -8,12 +8,14 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace PhasmoChallengeGenerator
 {
     internal class StandardRules : Rules
     {
         // Spooky Constructor.
+        [JsonConstructor]
         public StandardRules(int timeInSeconds, string action, string consequence)
             : base(timeInSeconds, action, consequence)
         {
