@@ -6,6 +6,8 @@
 // Date: November 24, 2026
 // ============================================================================
 
+using System.Text.Json.Serialization;
+
 namespace PhasmoChallengeGenerator
 {
     internal class SeverityRules : Rules
@@ -59,6 +61,7 @@ namespace PhasmoChallengeGenerator
         /// <summary>
         /// This calculates the overall severity of the rule.
         /// </summary>
+        [JsonIgnore]
         public int SeverityLevel
         {
             get
@@ -70,6 +73,7 @@ namespace PhasmoChallengeGenerator
         /// <summary>
         /// This returns the Hunter Rank based on the severity level.
         /// </summary>
+        [JsonIgnore]
         public string HunterRank
         {
             get
@@ -100,6 +104,7 @@ namespace PhasmoChallengeGenerator
         /// <summary>
         /// This returns the image that matches the Hunters Rank.
         /// </summary>
+        [JsonIgnore]
         public string RankImage
         {
             get
@@ -128,6 +133,7 @@ namespace PhasmoChallengeGenerator
         }
 
         // Constructor.
+        [JsonConstructor]
         public SeverityRules(int timeInSeconds, string action, string consequence,
             int actionDifficulty, int consequenceImpact)
             : base(timeInSeconds, action, consequence)
