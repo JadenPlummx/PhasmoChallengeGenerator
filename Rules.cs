@@ -8,9 +8,14 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace PhasmoChallengeGenerator
-{
+{    
+    // This will hopefully allow JSON to recognize and restore the different rule types.
+    [JsonPolymorphic(TypeDiscriminatorPropertyName = "RuleType")]
+    [JsonDerivedType(typeof(StandardRules), "Standard")]
+    [JsonDerivedType(typeof(SeverityRules), "Severity")]
     internal abstract class Rules
     {
         // Instance variables.
@@ -28,6 +33,7 @@ namespace PhasmoChallengeGenerator
         /// <summary>
         /// This returns the remaining time in a readable format.
         /// </summary>
+        [JsonIgnore]
         public string Time
         {
             get
@@ -43,6 +49,7 @@ namespace PhasmoChallengeGenerator
         /// <summary>
         /// This returns the remaining time in seconds.
         /// </summary>
+        [JsonIgnore]
         public int SecondsRemaining
         {
             get
@@ -50,6 +57,18 @@ namespace PhasmoChallengeGenerator
                 return time;
             }
         }
+
+        /// <summary>
+        /// This returns the remaining time in seconds for saving and loading.
+        /// </summary>
+        public int TimeInSeconds
+        {
+            get
+            {
+                return time;
+            }
+        }
+        
 
         /// <summary>
         /// This gets or sets the action for the rule.
