@@ -46,6 +46,7 @@ namespace PhasmoChallengeGenerator
             "If the ghost decides you aren't worthy of their attention...",
             "If the ghost is a Taylor Swift Fan...",
             "If you're first piece of evidence is Freezing temperatures...."
+        };
 
         // Stores the possible consequences.
         string[] consequenceList = {
