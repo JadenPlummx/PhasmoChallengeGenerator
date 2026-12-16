@@ -163,10 +163,20 @@ namespace PhasmoChallengeGenerator
             {
                 activeRules[i].TimerTick();
 
-                // Checks whether the challenge has expired.
+                // This will hopefully check whether the challenge has expired.
                 if (activeRules[i].IsExpired())
                 {
                     completedRuleCount++;
+
+                    // Tracks which type of challenge was completed.
+                    if (activeRules[i] is SeverityRules)
+                    {
+                        statistics.TotalCompletedSeverityChallenges++;
+                    }
+                    else
+                    {
+                        statistics.TotalCompletedStandardChallenges++;
+                    }
                 
                     if (i == 0)
                     {
@@ -291,6 +301,7 @@ namespace PhasmoChallengeGenerator
         /// </summary>
         private void RerollThree_Click(object sender, RoutedEventArgs e)
         {
+            statistics.TotalRerolledChallenges++;
             activeRules[2] = CreateRandomRule(900);
             DisplayRules();
         }
