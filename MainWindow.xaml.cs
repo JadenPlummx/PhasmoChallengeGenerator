@@ -97,6 +97,9 @@ namespace PhasmoChallengeGenerator
         // Stores the challenges that are currently active.
         List<Rules> activeRules = new List<Rules>();
 
+        // Stores the statistics collected during investigations.
+        private ChallengeStatistics statistics = new ChallengeStatistics();
+
         // I spent 40 minutes trying to figure out why the completed challanges weren't showing up on the screen. I forgot to add this variable to keep track of how many challenges have been completed. :(
         private int completedRuleCount = 0;
 
