@@ -53,23 +53,25 @@
 
             </StackPanel>
 
-            <!-- Displays how many challenges are active and completed -->
+            <!-- Save and load challenge data -->
             <StackPanel Grid.Row="2"
                         Orientation="Horizontal"
                         HorizontalAlignment="Center"
-                        Margin="0,0,0,15">
+                        Margin="0,0,0,10">
 
-                <TextBlock x:Name="activeRuleCountText"
-                           Text="Active Challenges: 3"
-                           Foreground="LightGreen"
-                           FontWeight="Bold"
-                           Margin="10,0"/>
+                <Button Content="_Save Challenges"
+                        Width="140"
+                        Height="30"
+                        Margin="5,0"
+                        ToolTip="Save your active challenges and statistics."
+                        Click="SaveButton_Click"/>
 
-                <TextBlock x:Name="completedRuleCountText"
-                           Text="Completed Challenges: 0"
-                           Foreground="LightGray"
-                           FontWeight="Bold"
-                           Margin="10,0"/>
+                <Button Content="_Load Challenges"
+                        Width="140"
+                        Height="30"
+                        Margin="5,0"
+                        ToolTip="Load previously saved challenges and statistics."
+                        Click="LoadButton_Click"/>
 
             </StackPanel>
 
