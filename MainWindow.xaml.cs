@@ -18,6 +18,7 @@ using System.Windows.Shapes;
 using System;
 using System.Collections.Generic;
 using System.Windows.Threading;
+using Microsoft.Win32;
 
 namespace PhasmoChallengeGenerator
 {
@@ -96,6 +97,9 @@ namespace PhasmoChallengeGenerator
 
         // Stores the challenges that are currently active.
         List<Rules> activeRules = new List<Rules>();
+
+        // Handles saving and loading challenge data.
+        private ChallengeDataAccess dataAccess = new ChallengeDataAccess();
 
         // Stores the statistics collected during investigations.
         private ChallengeStatistics statistics = new ChallengeStatistics();
@@ -285,6 +289,7 @@ namespace PhasmoChallengeGenerator
         /// </summary>
         private void RerollOne_Click(object sender, RoutedEventArgs e)
         {
+            statistics.TotalRerolledChallenges++;
             activeRules[0] = CreateRandomRule(300);
             DisplayRules();
         }
@@ -294,6 +299,7 @@ namespace PhasmoChallengeGenerator
         /// </summary>
         private void RerollTwo_Click(object sender, RoutedEventArgs e)
         {
+            statistics.TotalRerolledChallenges++;
             activeRules[1] = CreateRandomRule(600);
             DisplayRules();
         }
@@ -306,8 +312,63 @@ namespace PhasmoChallengeGenerator
             statistics.TotalRerolledChallenges++;
             activeRules[2] = CreateRandomRule(900);
             DisplayRules();
+
+            
         }
 
+        /// <summary>
+        /// Saves the current challenges and investigation statistics.
+        /// </summary>
+        private void SaveChallengeData(string filePath)
+        {
+            ChallengeData data = new ChallengeData();
+
+            data.ActiveRules = activeRules;
+            data.Statistics = statistics;
+
+            dataAccess.SaveData(data, filePath);
+        }
+
+        /// <summary>
+        /// Opens a dialog to choose where challenge data will be saved.
+        /// </summary>
+        private void SaveButton_Click(object sender, RoutedEventArgs e)
+        {
+            SaveFileDialog saveDialog = new SaveFileDialog();
+
+            saveDialog.Filter = "JSON Files (*.json)|*.json";
+            saveDialog.DefaultExt = ".json";
+            saveDialog.FileName = "PhasmoChallenges";
+
+            if (saveDialog.ShowDialog() == true)
+            {
+                SaveChallengeData(saveDialog.FileName);
+        
+                MessageBox.Show("Challenges saved successfully!");
+            }
+        }
+
+        /// <summary>
+        /// Opens a dialog to select a saved challenge file.
+        /// </summary>
+        private void LoadButton_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog openDialog = new OpenFileDialog();
+
+            openDialog.Filter = "JSON Files (*.json)|*.json";
+
+            if (openDialog.ShowDialog() == true)
+            {
+                ChallengeData data = dataAccess.LoadData(openDialog.FileName);
+
+                activeRules = data.ActiveRules;
+                statistics = data.Statistics;
+
+                DisplayRules();
+
+                MessageBox.Show("Challenges loaded successfully!");
+            }
+        }
 
         // Displays the active challenges on the screen.
         private void DisplayRules()
