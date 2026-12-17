@@ -158,6 +158,8 @@ namespace PhasmoChallengeGenerator
         /// </summary>
         private void SecondPass(object sender, EventArgs e)
         {
+
+            statistics.TotalInvestigationTime++;
             // Decreases the remaining time for each active challenge.
             for (int i = 0; i < activeRules.Count; i++)
             {
