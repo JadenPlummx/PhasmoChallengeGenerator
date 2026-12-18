@@ -364,7 +364,15 @@ namespace PhasmoChallengeGenerator
                 activeRules = data.ActiveRules;
                 statistics = data.Statistics;
 
+                // Restores the challenge mode based on the loaded challenges.
+                severityModeEnabled = activeRules[0] is SeverityRules;
+        
+                // Restores the completed challenge count.
+                completedRuleCount = statistics.TotalCompletedStandardChallenges +
+                             statistics.TotalCompletedSeverityChallenges;
+
                 DisplayRules();
+                UpdateModeButtons();
 
                 MessageBox.Show("Challenges loaded successfully!");
             }
@@ -425,6 +433,17 @@ namespace PhasmoChallengeGenerator
             }
             
             UpdateRuleCounts();
+        }
+
+        /// <summary>
+        /// Opens the investigation statistics window.
+        /// </summary>
+        private void StatisticsButton_Click(object sender, RoutedEventArgs e)
+        {
+            ManagementWindow managementWindow = new ManagementWindow(statistics);
+
+            managementWindow.Owner = this;
+            managementWindow.ShowDialog();
         }
 
         
