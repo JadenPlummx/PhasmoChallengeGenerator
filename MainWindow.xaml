@@ -94,6 +94,13 @@
                     ToolTip="Load previously saved challenges and statistics."
                     Click="LoadButton_Click"/>
 
+            <Button Content="_Statistics"
+                Width="140"
+                Height="30"
+                Margin="5,0"
+                ToolTip="View your investigation statistics."
+                Click="StatisticsButton_Click"/>
+
         </StackPanel>
 
         <!-- Ghost Hunting Rules (hopefully you survive) -->
